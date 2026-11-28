@@ -3,325 +3,271 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jhonathan - Rails Developer & Handyman">
-  <meta name="keywords" content="Rails Developer, Ruby on Rails, Full-Stack Developer, Web Development, Backend Developer">
+  <meta name="description" content="Jhonathan, Ruby on Rails developer. Remote and available for new work.">
   <meta name="author" content="Jhonathan">
-  <title>Jhonathan - Rails Developer</title>
+  <meta name="color-scheme" content="light dark">
+  <title>Jhonathan · Ruby on Rails developer</title>
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jhonathan.dev/">
-  <meta property="og:title" content="Jhonathan - Rails Developer & Handyman">
-  <meta property="og:description" content="Rails Developer & Handyman">
+  <meta property="og:title" content="Jhonathan · Ruby on Rails developer">
+  <meta property="og:description" content="Ruby on Rails developer. Remote and available for new work.">
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary">
-  <meta property="twitter:url" content="https://jhonathan.dev/">
-  <meta property="twitter:title" content="Jhonathan - Rails Developer & Handyman">
-  <meta property="twitter:description" content="Rails Developer & Handyman">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Jhonathan · Ruby on Rails developer">
+  <meta name="twitter:description" content="Ruby on Rails developer. Remote and available for new work.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --border: #e2e2de;
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --accent: #cc0000;
+      --on-accent: #ffffff;
+      --link: #0066cc;
+      --success: #0f7b5f;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-10: 40px;
+      --space-16: 64px;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-full: 999px;
+
+      --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
     }
 
-    :root {
-      --bg-dark: #1e1e1e;
-      --bg-console: #0c0c0c;
-      --text-primary: #d4d4d4;
-      --text-secondary: #969696;
-      --rails-red: #cc0000;
-      --rails-green: #00aa00;
-      --rails-blue: #0066cc;
-      --rails-yellow: #ffaa00;
-      --prompt: #569cd6;
-      --border: #3e3e3e;
-      --success: #4ec9b0;
-      --warning: #dcdcaa;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141414;
+        --surface: #1e1e1e;
+        --border: #3e3e3e;
+        --ink: #e6e6e6;
+        --muted: #969696;
+        --accent: #ff6b5e;
+        --on-accent: #141414;
+        --link: #569cd6;
+        --success: #4ec9b0;
+      }
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'JetBrains Mono', monospace;
-      background: var(--bg-dark);
-      color: var(--text-primary);
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 608px;
+      padding: var(--space-16) var(--space-6);
+    }
+
+    h1 {
+      font-size: 48px;
+      line-height: 52px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-2);
+    }
+
+    .role {
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: var(--space-6);
+    }
+
+    .intro { max-width: 52ch; }
+
+    .status {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      position: relative;
-      line-height: 1.4;
+      gap: var(--space-2);
+      margin-top: var(--space-6);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--success);
     }
 
-    .container {
-      max-width: 900px;
-      width: 100%;
+    .dot {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--success);
     }
 
-    .rails-console {
-      background: var(--bg-console);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    dl {
+      margin-top: var(--space-10);
+      border-top: 1px solid var(--border);
     }
 
-    .console-header {
-      background: var(--bg-dark);
-      padding: 0.75rem 1.5rem;
+    .row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.9rem;
     }
 
-    .console-title {
-      color: var(--text-secondary);
+    dt {
+      flex: none;
+      width: 72px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
     }
 
-    .rails-version {
-      color: var(--rails-red);
+    dd {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 24px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 120ms;
+    }
+
+    a:hover { color: var(--accent); }
+
+    a:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: var(--space-10);
+      padding: 12px 20px;
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 120ms;
+    }
+
+    .btn:hover { color: var(--on-accent); opacity: 0.9; }
+    .btn:focus-visible { border-radius: var(--radius-md); }
+
+    h2 {
+      margin-top: var(--space-16);
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 500;
+    }
+
+    .work {
+      list-style: none;
+      margin-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+
+    .work li {
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .work h3 {
+      font-size: 17px;
+      line-height: 28px;
       font-weight: 600;
     }
 
-    .console-content {
-      padding: 1.5rem;
-      max-height: 70vh;
-      overflow-y: auto;
+    .work p { color: var(--muted); max-width: 52ch; }
+
+    .contracts { margin-top: var(--space-4); max-width: 52ch; }
+
+    h2 + .contracts + h2 { margin-top: var(--space-10); }
+
+    .work .stack {
+      margin-top: var(--space-1);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 20px;
+      letter-spacing: 0.02em;
     }
 
-    .console-line {
-      margin-bottom: 0.5rem;
-      display: flex;
-      flex-wrap: wrap;
+    footer {
+      margin-top: var(--space-16);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--muted);
     }
 
-    .prompt {
-      color: var(--prompt);
-      margin-right: 0.5rem;
-      font-weight: 500;
-    }
-
-    .command {
-      color: var(--text-primary);
-    }
-
-    .output {
-      color: var(--text-secondary);
-      margin-left: 0;
-      margin-bottom: 1rem;
-    }
-
-    .success {
-      color: var(--success);
-    }
-
-    .warning {
-      color: var(--warning);
-    }
-
-    .error {
-      color: var(--rails-red);
-    }
-
-    .info {
-      color: var(--rails-blue);
-    }
-
-    .highlight {
-      color: var(--rails-yellow);
-      font-weight: 500;
-    }
-
-    .developer-info {
-      background: rgba(76, 201, 176, 0.1);
-      border: 1px solid var(--success);
-      border-radius: 4px;
-      padding: 1rem;
-      margin: 1rem 0;
-    }
-
-    .contact-section {
-      background: rgba(86, 156, 214, 0.1);
-      border: 1px solid var(--prompt);
-      border-radius: 4px;
-      padding: 1rem;
-      margin: 1rem 0;
-    }
-
-    .contact-link {
-      color: var(--rails-blue);
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .contact-link:hover {
-      color: var(--success);
-      text-shadow: 0 0 8px rgba(76, 201, 176, 0.5);
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 16px;
-      background: var(--text-primary);
-      animation: blink 1s infinite;
-      margin-left: 2px;
-    }
-
-    @keyframes blink {
-      0%, 50% { opacity: 1; }
-      51%, 100% { opacity: 0; }
-    }
-
-    .gem-info {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-    }
-
-    .model-output {
-      color: var(--success);
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 768px) {
-      body {
-        padding: 1rem;
-      }
-
-      .console-content {
-        padding: 1rem;
-        font-size: 0.9rem;
-      }
-
-      .console-header {
-        padding: 0.5rem 1rem;
-        font-size: 0.8rem;
-      }
-    }
-
-    /* Scrollbar styling */
-    .console-content::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    .console-content::-webkit-scrollbar-track {
-      background: var(--bg-console);
-    }
-
-    .console-content::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 4px;
-    }
-
-    .console-content::-webkit-scrollbar-thumb:hover {
-      background: var(--text-secondary);
-    }
-
-    .signature-image {
-      display: flex;
-      justify-content: center;
-      margin-top: 2rem;
-      padding: 1rem;
-      width: 100%;
-    }
-
-    .signature-img {
-      max-width: 100%; /* This will respect the container width */
-      width: auto;
-      height: 200px;
-      border-radius: 8px;
-      opacity: 0.8;
-      transition: opacity 0.3s ease;
-    }
-
-    .signature-img:hover {
-      opacity: 1;
+    @media (max-width: 520px) {
+      main { padding: var(--space-10) var(--space-4); }
+      h1 { font-size: 40px; line-height: 44px; }
+      .role { font-size: 20px; line-height: 28px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="rails-console">
-      <div class="console-header">
-        <span class="console-title">Rails Console - Development Environment</span>
-        <span class="rails-version">Rails 7.1.2</span>
+  <main>
+    <h1>Jhonathan</h1>
+    <p class="role">Ruby on Rails developer</p>
+    <p class="intro">I build and maintain production web applications with Ruby on Rails. AI-assisted tools are part of everything I ship, and they let me take on other stacks too.</p>
+    <p class="status"><span class="dot"></span>Available for new work · Remote</p>
+
+    <dl>
+      <div class="row">
+        <dt>email</dt>
+        <dd><a href="mailto:hello@jhonathan.dev">hello@jhonathan.dev</a></dd>
       </div>
-
-      <div class="console-content">
-        <div class="console-line">
-          <span class="output">Loading development environment (Rails 7.1.2)</span>
-        </div>
-
-        <div class="console-line">
-          <span class="prompt">3.2.0 :001 ></span>
-          <span class="command">Developer.find_by(name: "Jhonathan")</span>
-        </div>
-
-        <div class="output model-output">
-=> #&lt;Developer:0x00007f8b1c123456
-  id: 1,
-  name: "Jhonathan",
-  role: "Rails Developer or Any other really",
-  experience: "Enough",
-  specialties: ["Ruby on Rails", "Etc"],
-  location: "Remote",
-  available: true,
-  created_at: "2020-01-15 10:30:00 UTC",
-  updated_at: "2025-01-01 00:00:00 UTC">
-        </div>
-
-        <div class="console-line">
-          <span class="prompt">3.2.0 :002 ></span>
-          <span class="command">Developer.last.contact_info</span>
-        </div>
-
-        <div class="contact-section">
-          <div class="output">=> {</div>
-          <div class="output">&nbsp;&nbsp;<span class="highlight">email:</span> "<a href="mailto:hello@jhonathan.dev" class="contact-link">hello@jhonathan.dev</a>",</div>
-          <div class="output">&nbsp;&nbsp;<span class="highlight">github:</span> "<a href="https://github.com/jhohny" target="_blank" rel="noopener noreferrer" class="contact-link">github.com/jhohny</a>",</div>
-          <div class="output">}</div>
-        </div>
-
-        <div class="console-line">
-          <span class="prompt">3.2.0 :003 ></span>
-          <span class="command">Developer.last.skills.pluck(:name)</span>
-        </div>
-
-        <div class="output">
-=> ["Ruby on Rails", "PostgreSQL (cause every project needs a database)", "Redis (or Solid Queue if we want to be on the edge)", "Sidekiq", "RSpec (and sometimes Minitest)",
-    "JavaScript here and there", "Getting work done with Stimulus", "Turbo", "Enough Docker to be dangerous", "Some AWS", "Some Heroku"]
-        </div>
-
-        <div class="console-line">
-          <span class="prompt">3.2.0 :005 ></span>
-          <span class="command">puts "I'm not a CSS expert, this was possible thanks to an AI model"</span>
-        </div>
-
-        <div class="developer-info">
-          <div class="output success">I'm not a CSS expert, this was possible thanks to an AI model</div>
-          <div class="output">=> nil</div>
-        </div>
-
-        <div class="console-line">
-          <span class="prompt">3.2.0 :006 ></span>
-          <span class="cursor"></span>
-        </div>
+      <div class="row">
+        <dt>github</dt>
+        <dd><a href="https://github.com/jhohny" target="_blank" rel="noopener noreferrer">github.com/jhohny</a></dd>
       </div>
-    </div>
+    </dl>
 
-    <!-- separate image element -->
-    <div class = "signature-image">
-      <img src="image.png" alt="jhonathan's signature" class="signature-img">
-    </div>
+    <a class="btn" href="mailto:hello@jhonathan.dev">Send an email</a>
 
-  </div>
+    <h2>Recent contracts</h2>
+    <p class="contracts">Contract work over the last few years for <a href="https://icapital.com" target="_blank" rel="noopener noreferrer">iCapital</a>, <a href="https://www.acima.com" target="_blank" rel="noopener noreferrer">Acima</a> and <a href="https://kit.com" target="_blank" rel="noopener noreferrer">Kit</a>, among others.</p>
+
+    <h2>Own products</h2>
+    <ul class="work">
+      <li>
+        <h3>Previsso</h3>
+        <p>Billing for funeral homes in Mexico. Charges monthly plans, issues the tax invoice for each payment, and delivers it by WhatsApp and email.</p>
+        <p class="stack">rails 8 · stripe connect · cfdi 4.0 · sidekiq</p>
+      </li>
+      <li>
+        <h3>Exam prep</h3>
+        <p>Timed practice tests for the EXANI-II university admission exam in Mexico. Students pay by card or at OXXO and get a private link, with no account to create.</p>
+        <p class="stack">rails 8 · hotwire · stripe checkout · solid queue</p>
+      </li>
+    </ul>
+
+    <footer>jhonathan.dev</footer>
+  </main>
 </body>
 </html>
