@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jhonathan, software engineer with 8+ years in Ruby on Rails. AI-assisted tools are part of everything I ship. Remote and available for new work.">
+  <meta name="description" content="Jhonathan, software engineer with 8+ years in Ruby on Rails. Coding agents write the code; I decide how it gets built and own what ships. Remote, US Central/Mountain hours.">
   <link rel="canonical" href="https://jhonathan.dev/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23cc0000%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27sans-serif%27 font-size=%2720%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EJ%3C/text%3E%3C/svg%3E">
   <meta name="author" content="Jhonathan">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jhonathan.dev/">
   <meta property="og:title" content="Jhonathan · Software engineer, Ruby on Rails · 8+ years">
-  <meta property="og:description" content="Software engineer with 8+ years in Ruby on Rails. AI-assisted tools are part of everything I ship. Remote and available for new work.">
+  <meta property="og:description" content="Software engineer with 8+ years in Ruby on Rails. Coding agents write the code; I decide how it gets built and own what ships. Remote, US Central/Mountain hours.">
 
   <meta property="og:image" content="https://jhonathan.dev/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://jhonathan.dev/og.png">
   <meta name="twitter:title" content="Jhonathan · Software engineer, Ruby on Rails · 8+ years">
-  <meta name="twitter:description" content="Software engineer with 8+ years in Ruby on Rails. AI-assisted tools are part of everything I ship. Remote and available for new work.">
+  <meta name="twitter:description" content="Software engineer with 8+ years in Ruby on Rails. Coding agents write the code; I decide how it gets built and own what ships. Remote, US Central/Mountain hours.">
 
   <script type="application/ld+json">
   {
@@ -39,7 +39,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -65,7 +65,7 @@
       --radius-full: 999px;
 
       --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -117,19 +117,25 @@
       font-weight: 500;
       color: var(--muted);
       margin-bottom: var(--space-6);
+      text-wrap: balance;
     }
 
     .intro { max-width: 52ch; }
 
     .status {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: var(--space-2);
       margin-top: var(--space-6);
-      font-size: 14px;
-      line-height: 20px;
-      color: var(--success);
+      font-size: 15px;
+      line-height: 24px;
     }
+
+    .nowrap { white-space: nowrap; }
+
+    .recent { margin-top: var(--space-2); font-size: 15px; line-height: 24px; }
+
+    .recent a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 
     .dot {
       flex: none;
@@ -137,38 +143,7 @@
       height: 8px;
       border-radius: var(--radius-full);
       background: var(--success);
-    }
-
-    dl {
-      margin-top: var(--space-10);
-      border-top: 1px solid var(--border);
-    }
-
-    .row {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-4);
-      padding: var(--space-4) 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    dt {
-      flex: none;
-      width: 72px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 20px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-    }
-
-    dd {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      font-family: var(--font-mono);
-      font-size: 15px;
-      line-height: 24px;
+      margin-top: 8px;
     }
 
     a {
@@ -178,7 +153,7 @@
       transition: color 120ms;
     }
 
-    a:hover { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
 
     a:focus-visible {
       outline: 2px solid var(--link);
@@ -186,9 +161,18 @@
       border-radius: var(--radius-sm);
     }
 
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      margin-top: var(--space-10);
+    }
+
+    .contact .address { padding: 8px 0; }
+
     .btn {
       display: inline-block;
-      margin-top: var(--space-10);
       padding: 12px 20px;
       background: var(--accent);
       color: var(--on-accent);
@@ -197,10 +181,11 @@
       line-height: 24px;
       font-weight: 500;
       text-decoration: none;
-      transition: opacity 120ms;
+      transition: opacity 120ms, transform 120ms;
     }
 
     .btn:hover { color: var(--on-accent); opacity: 0.9; }
+    .btn:active { transform: translateY(1px); }
     .btn:focus-visible { border-radius: var(--radius-md); }
 
     h2 {
@@ -229,23 +214,12 @@
 
     .work p { color: var(--muted); max-width: 52ch; }
 
-    .contracts { margin-top: var(--space-4); max-width: 52ch; }
-
-    h2 + .contracts + h2 { margin-top: var(--space-10); }
-
     .work .stack {
       margin-top: var(--space-1);
       font-family: var(--font-mono);
       font-size: 13px;
       line-height: 20px;
       letter-spacing: 0.02em;
-    }
-
-    footer {
-      margin-top: var(--space-16);
-      font-size: 14px;
-      line-height: 20px;
-      color: var(--muted);
     }
 
     @media (max-width: 520px) {
@@ -258,23 +232,15 @@
 <body>
   <main>
     <h1>Jhonathan</h1>
-    <p class="role">Software engineer, Ruby on Rails · 8+ years</p>
-    <p class="intro">I build and maintain production web applications with Ruby on Rails. AI-assisted tools are part of everything I ship, and they let me take on other stacks too.</p>
-    <p class="status"><span class="dot"></span>Available for new work · Remote</p>
+    <p class="role">Software engineer, Ruby on Rails · 8+&nbsp;years</p>
+    <p class="intro">I build and maintain production web applications with Ruby on Rails. I haven't typed a line of code in months. I decide how things get built, argue with coding agents until it's right, and own what ships.</p>
+    <p class="status"><span class="dot"></span><span>Available for new work · <span class="nowrap">Remote, US Central/Mountain hours</span></span></p>
+    <p class="recent">Recent contracts: <a href="https://icapital.com" rel="noopener noreferrer">iCapital</a>, <a href="https://www.acima.com" rel="noopener noreferrer">Acima</a> and <a href="https://kit.com" rel="noopener noreferrer">Kit</a>.</p>
 
-    <dl>
-      <div class="row">
-        <dt>email</dt>
-        <dd><a href="mailto:hello@jhonathan.dev">hello@jhonathan.dev</a></dd>
-      </div>
-    </dl>
-
-    <a class="btn" href="mailto:hello@jhonathan.dev">Send an email</a>
-
-    <h2>Recent contracts</h2>
-    <p class="contracts">Contract work over the last few years for <a href="https://icapital.com" target="_blank" rel="noopener noreferrer">iCapital</a>, <a href="https://www.acima.com" target="_blank" rel="noopener noreferrer">Acima</a> and <a href="https://kit.com" target="_blank" rel="noopener noreferrer">Kit</a>, among others.</p>
-
-    <footer>jhonathan.dev</footer>
+    <p class="contact">
+      <a class="btn" href="mailto:hello@jhonathan.dev">Send an email</a>
+      <a class="address" href="mailto:hello@jhonathan.dev">hello@jhonathan.dev</a>
+    </p>
   </main>
 </body>
 </html>
